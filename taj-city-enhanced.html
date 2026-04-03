@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>تاج سيتي | Taj City - الرفاهية في قلب القاهرة الجديدة</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #9b1c1c;
+    --primary-light: #c0392b;
+    --primary-dark: #6b1111;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #faf7f2;
+    --dark: #0f0e0e;
+    --text: #1a1716;
+    --muted: #6b635e;
+    --surface: #fff;
+    --surface2: #f7f4ef;
+    --border: rgba(155,28,28,0.1);
+    --shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CUSTOM CURSOR ─────────────────────── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--primary);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    opacity: 0.6;
+  }
+  .cursor-ring.hover { transform: translate(-50%,-50%) scale(2); opacity: 0.3; border-color: var(--gold); }
+
+  /* ─── SCROLLBAR ─────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 2px; }
+
+  /* ─── PROGRESS BAR ──────────────────────── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    z-index: 10000; width: 0%; transition: width 0.1s linear;
+  }
+
+  /* ─── NAV ───────────────────────────────── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 0 3rem;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 1px 0 var(--border), 0 8px 30px rgba(0,0,0,0.06);
+    padding: 0 3rem;
+  }
+  .nav-inner {
+    display: flex; flex-direction: row-reverse;
+    justify-content: space-between; align-items: center;
+    max-width: 1400px; margin: 0 auto;
+    height: 76px;
+  }
+  .nav-logo {
+    font-family: 'Noto Serif Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .nav-links {
+    display: flex; flex-direction: row-reverse;
+    gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.875rem; font-weight: 600;
+    letter-spacing: 0.05em;
+    position: relative; padding-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: 0; right: 0;
+    width: 0; height: 1.5px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--primary);
+    color: #fff; border: none;
+    padding: 0.65rem 1.75rem;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.875rem; font-weight: 700;
+    border-radius: 4px; cursor: none;
+    position: relative; overflow: hidden;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta::before {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s;
+  }
+  .nav-cta:hover { background: var(--primary-light); transform: translateY(-1px); }
+  .nav-cta:hover::before { left: 100%; }
+  nav:not(.scrolled) .nav-logo { color: #fff; }
+  nav:not(.scrolled) .nav-links a { color: rgba(255,255,255,0.8); }
+  nav:not(.scrolled) .nav-links a::after { background: #fff; }
+  nav:not(.scrolled) .nav-links a:hover { color: #fff; }
+
+  /* ─── HERO ──────────────────────────────── */
+  .hero {
+    position: relative; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB40IEy8OGEDYbunb7h6yfynzf9JLC0zLpKStFqemaZ791rDdTfMoQaTv0P_BNJutxFFXJ_sTMJLDK-FO5GeDtAUoOEKXdjkg92DQG06RAv2nknhGxebwN8datxeJhvWS3CEZxbb4GN9fNBP09sBYzPtFtXi-b5OvbMm02MFJqNO_SFCvMS98ncSppoT8Of1_LBtpx06NXpnLerekJiGhSDkqCHZHLBjTe5k4hHgFw2d9YBv6W5wkqsaPfuuBuW-vyNUi2qYKvtDeI') center/cover no-repeat;
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  .hero-bg.loaded { transform: scale(1); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(10,6,6,0.85) 0%,
+      rgba(10,6,6,0.45) 40%,
+      rgba(10,6,6,0.2) 70%,
+      transparent 100%
+    );
+  }
+  .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+  .particle {
+    position: absolute; width: 2px; height: 2px;
+    background: var(--gold); border-radius: 50%;
+    opacity: 0; animation: float-up 6s infinite;
+  }
+  @keyframes float-up {
+    0% { transform: translateY(0) scale(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    text-align: center; max-width: 860px; padding: 0 2rem;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light); font-size: 0.75rem;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.8s 0.3s both;
+    backdrop-filter: blur(8px);
+  }
+  .hero-title {
+    font-family: 'Noto Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400; color: #fff;
+    line-height: 1.25; margin-bottom: 1.5rem;
+    animation: fade-up 0.8s 0.5s both;
+  }
+  .hero-title em {
+    font-style: normal; color: var(--gold-light);
+    display: block;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.7); font-size: 1.1rem;
+    max-width: 560px; margin: 0 auto 2.5rem;
+    line-height: 1.8; animation: fade-up 0.8s 0.7s both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fade-up 0.8s 0.9s both;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff; border: none; border-radius: 4px;
+    padding: 1rem 2.5rem; font-family: 'Cairo', sans-serif;
+    font-size: 1rem; font-weight: 700; cursor: none;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 0 0 rgba(155,28,28,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: var(--primary-light);
+    box-shadow: 0 8px 30px rgba(155,28,28,0.35);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: #fff; border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 4px; padding: 1rem 2.5rem;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem; font-weight: 600; cursor: none;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.8); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 0.2em;
+    animation: fade-up 0.8s 1.2s both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    animation: scroll-pulse 2s infinite;
+  }
+  @keyframes scroll-pulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.3; }
+  }
+
+  /* ─── STATS BAR ─────────────────────────── */
+  .stats-bar {
+    position: relative; z-index: 20;
+    margin-top: -5rem; padding: 0 1.5rem;
+    max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+  .stats-inner {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.1), 0 0 0 1px var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    overflow: hidden;
+  }
+  .stat-item {
+    padding: 2rem 1.5rem; text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 0; height: 2px;
+    background: var(--primary);
+    transition: width 0.4s ease;
+  }
+  .stat-item:hover::before { width: 80%; }
+  .stat-item:hover { background: #fef9f9; }
+  .stat-value {
+    display: block; font-size: 1.5rem; font-weight: 800;
+    color: var(--primary); margin-bottom: 0.25rem;
+    font-family: 'Noto Serif Display', serif;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; }
+
+  /* ─── SECTION COMMONS ───────────────────── */
+  section { padding: 7rem 1.5rem; }
+  .section-inner { max-width: 1300px; margin: 0 auto; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-tag-line { width: 36px; height: 1.5px; background: var(--primary); }
+  .section-tag-text { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+  .section-title {
+    font-family: 'Noto Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400; line-height: 1.3;
+    color: var(--text); margin-bottom: 1.25rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--muted); line-height: 1.8; max-width: 560px; }
+
+  /* ─── FADE ANIMATIONS ───────────────────── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ─── ABOUT ─────────────────────────────── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-image-wrap {
+    position: relative; border-radius: 4px; overflow: visible;
+  }
+  .about-image-wrap img {
+    width: 100%; height: 600px; object-fit: cover;
+    border-radius: 4px; display: block;
+    transition: transform 0.6s ease;
+  }
+  .about-image-wrap:hover img { transform: scale(1.02); }
+  .about-badge {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--primary); color: #fff;
+    padding: 1.5rem 2rem; border-radius: 4px;
+    text-align: center; box-shadow: 0 20px 40px rgba(155,28,28,0.3);
+  }
+  .about-badge-num { font-size: 2.5rem; font-weight: 800; display: block; font-family: 'Noto Serif Display', serif; }
+  .about-badge-text { font-size: 0.75rem; opacity: 0.85; letter-spacing: 0.1em; }
+  .about-gold-accent {
+    position: absolute; top: -1.5rem; left: -1.5rem;
+    width: 80px; height: 80px;
+    border-top: 3px solid var(--gold);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+  }
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .feature-chip {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.875rem 1rem; border-radius: 4px;
+    border: 1px solid var(--border); background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .feature-chip:hover { border-color: var(--primary); box-shadow: 0 4px 20px rgba(155,28,28,0.08); transform: translateY(-2px); }
+  .feature-chip .material-symbols-outlined { font-size: 1.25rem; color: var(--primary); }
+  .feature-chip span:last-child { font-size: 0.875rem; font-weight: 600; }
+
+  /* ─── AMENITIES ─────────────────────────── */
+  .amenities-section { background: var(--dark); }
+  .amenities-section .section-title { color: #fff; }
+  .amenities-section .section-tag-text { color: var(--gold-light); }
+  .amenities-section .section-tag-line { background: var(--gold); }
+  .amenities-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .amenity-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px; padding: 2rem 1.5rem;
+    text-align: center; cursor: none;
+    transition: background 0.4s, border-color 0.4s, transform 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .amenity-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 0;
+    background: var(--primary);
+    transition: height 0.4s ease;
+    z-index: 0;
+  }
+  .amenity-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+  .amenity-card:hover::before { height: 100%; }
+  .amenity-card > * { position: relative; z-index: 1; }
+  .amenity-icon {
+    width: 60px; height: 60px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 1.25rem;
+    transition: border-color 0.4s, background 0.4s;
+  }
+  .amenity-card:hover .amenity-icon { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); }
+  .amenity-icon .material-symbols-outlined { color: var(--gold-light); font-size: 1.5rem; transition: color 0.4s; }
+  .amenity-card:hover .amenity-icon .material-symbols-outlined { color: #fff; }
+  .amenity-title { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .amenity-sub { color: rgba(255,255,255,0.45); font-size: 0.8rem; transition: color 0.4s; }
+  .amenity-card:hover .amenity-sub { color: rgba(255,255,255,0.8); }
+
+  /* ─── UNITS ─────────────────────────────── */
+  .units-tabs { display: flex; gap: 0.75rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .units-tab {
+    padding: 0.6rem 1.5rem; border-radius: 2px;
+    border: 1px solid var(--border); background: #fff;
+    font-family: 'Cairo', sans-serif; font-size: 0.875rem;
+    font-weight: 600; cursor: none; color: var(--muted);
+    transition: all 0.3s;
+  }
+  .units-tab.active, .units-tab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .unit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: #fff; border-radius: 8px; padding: 3rem; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .unit-img { border-radius: 4px; overflow: hidden; }
+  .unit-img img { width: 100%; height: 380px; object-fit: contain; display: block; transition: transform 0.6s ease; }
+  .unit-img:hover img { transform: scale(1.04); }
+  .unit-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .unit-spec {
+    background: var(--surface2); border-radius: 4px;
+    padding: 1rem; border: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .unit-spec:hover { border-color: var(--primary); }
+  .unit-spec-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
+  .unit-spec-val { font-size: 1.1rem; font-weight: 700; }
+
+  /* ─── LOCATION ──────────────────────────── */
+  .location-section { background: var(--surface2); }
+  .location-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: center; }
+  .location-points { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .location-point {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem; background: #fff; border-radius: 4px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .location-point:hover { border-color: var(--primary); box-shadow: 0 8px 24px rgba(155,28,28,0.08); transform: translateX(-4px); }
+  .location-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: #fef2f2; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .location-icon .material-symbols-outlined { color: var(--primary); font-size: 1.25rem; }
+  .location-point-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .location-point-sub { font-size: 0.8rem; color: var(--muted); }
+  .map-wrap {
+    position: relative; border-radius: 8px; overflow: hidden;
+    height: 480px; box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+  }
+  .map-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%) contrast(1.05); }
+  .map-pin {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .map-pin-ring {
+    width: 60px; height: 60px;
+    border: 2px solid rgba(155,28,28,0.4);
+    border-radius: 50%; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: ping 2s infinite;
+  }
+  .map-pin-ring2 {
+    width: 90px; height: 90px;
+    border: 1.5px solid rgba(155,28,28,0.2);
+    border-radius: 50%; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: ping 2s 0.5s infinite;
+  }
+  @keyframes ping {
+    0% { transform: translate(-50%,-50%) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%,-50%) scale(1.6); opacity: 0; }
+  }
+  .map-pin-dot {
+    width: 20px; height: 20px;
+    background: var(--primary); border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 20px rgba(155,28,28,0.5);
+    position: relative; z-index: 10;
+  }
+
+  /* ─── POPUP MODAL ───────────────────────── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(10,6,6,0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: #fff; border-radius: 8px;
+    max-width: 680px; width: 100%;
+    overflow: hidden; position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+  .modal-header {
+    background: var(--primary);
+    padding: 2.5rem 2.5rem 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .modal-header::before {
+    content: ''; position: absolute;
+    top: -40px; left: -40px; width: 200px; height: 200px;
+    border-radius: 50%; background: rgba(255,255,255,0.05);
+  }
+  .modal-header::after {
+    content: ''; position: absolute;
+    bottom: -30px; right: 20px; width: 140px; height: 140px;
+    border-radius: 50%; background: rgba(255,255,255,0.04);
+  }
+  .modal-close {
+    position: absolute; top: 1rem; left: 1rem;
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.15); border: none;
+    border-radius: 50%; color: #fff; cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: background 0.3s;
+    z-index: 10;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+  .modal-title {
+    font-family: 'Noto Serif Display', serif;
+    color: #fff; font-size: 1.75rem; font-weight: 400;
+    margin-bottom: 0.5rem; position: relative; z-index: 1;
+  }
+  .modal-sub { color: rgba(255,255,255,0.75); font-size: 0.9rem; position: relative; z-index: 1; }
+  .modal-body { padding: 2rem 2.5rem 2.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.375rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 0.75rem 1rem; border: 1.5px solid #e8e3df;
+    border-radius: 4px; font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem; color: var(--text); background: var(--surface2);
+    transition: border-color 0.3s, background 0.3s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--primary); background: #fff;
+    box-shadow: 0 0 0 3px rgba(155,28,28,0.06);
+  }
+  .form-group textarea { resize: none; height: 90px; }
+  .form-submit {
+    width: 100%; background: var(--primary); color: #fff;
+    border: none; padding: 1rem; border-radius: 4px;
+    font-family: 'Cairo', sans-serif; font-size: 1rem;
+    font-weight: 700; cursor: none; margin-top: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+  .form-submit:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: 0 8px 30px rgba(155,28,28,0.3); }
+  .form-submit .material-symbols-outlined { font-size: 1.1rem; }
+  .modal-success {
+    display: none; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center;
+    padding: 3rem; gap: 1rem;
+  }
+  .success-icon {
+    width: 70px; height: 70px;
+    background: #fef2f2; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.5rem;
+    animation: pop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+  .success-icon .material-symbols-outlined { color: var(--primary); font-size: 2.5rem; }
+  .success-title { font-family: 'Noto Serif Display', serif; font-size: 1.5rem; }
+  .success-sub { color: var(--muted); font-size: 0.9rem; max-width: 320px; }
+
+  /* ─── PROJECTS ──────────────────────────── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .project-card {
+    border-radius: 8px; overflow: hidden; background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+  .project-img { height: 240px; overflow: hidden; position: relative; }
+  .project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; display: block; }
+  .project-card:hover .project-img img { transform: scale(1.06); }
+  .project-tag {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+    padding: 0.3rem 0.875rem; border-radius: 2px;
+    font-size: 0.75rem; font-weight: 700; color: var(--primary);
+    letter-spacing: 0.05em;
+  }
+  .project-body { padding: 1.75rem; }
+  .project-title { font-family: 'Noto Serif Display', serif; font-size: 1.35rem; margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--primary); font-size: 0.875rem; font-weight: 700;
+    text-decoration: none; cursor: none;
+    padding-bottom: 2px; border-bottom: 1.5px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .project-link:hover { border-color: var(--primary); }
+
+  /* ─── FOOTER ────────────────────────────── */
+  footer {
+    background: #0f0e0e; color: rgba(255,255,255,0.5);
+    padding: 4rem 1.5rem 2rem;
+  }
+  .footer-inner { max-width: 1300px; margin: 0 auto; }
+  .footer-top { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: 3rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .footer-brand { }
+  .footer-logo { font-family: 'Noto Serif Display', serif; font-size: 1.5rem; color: #fff; font-weight: 400; margin-bottom: 0.75rem; display: block; }
+  .footer-tagline { font-size: 0.8rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.8rem; text-decoration: none; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; transition: color 0.3s; }
+  .footer-links a:hover { color: #fff; }
+  .footer-divider { height: 1px; background: rgba(255,255,255,0.06); margin-bottom: 1.5rem; }
+  .footer-bottom { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; font-size: 0.75rem; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { color: rgba(255,255,255,0.3); }
+  .footer-socials { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.3s, background 0.3s; cursor: none;
+  }
+  .social-btn:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.08); }
+  .social-btn .material-symbols-outlined { font-size: 0.875rem; color: rgba(255,255,255,0.5); }
+
+  /* ─── FLOATING CTA ──────────────────────── */
+  .floating-cta {
+    position: fixed; bottom: 2rem; left: 2rem; z-index: 500;
+    background: var(--primary); color: #fff;
+    padding: 0.875rem 1.75rem; border-radius: 4px;
+    border: none; font-family: 'Cairo', sans-serif;
+    font-size: 0.875rem; font-weight: 700; cursor: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    box-shadow: 0 8px 30px rgba(155,28,28,0.35);
+    transform: translateY(120px); opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s;
+    animation: none;
+  }
+  .floating-cta.visible { transform: translateY(0); opacity: 1; }
+  .floating-cta:hover { background: var(--primary-light); }
+  .floating-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ─── COUNTER ANIMATION ─────────────────── */
+  .counter { display: inline-block; }
+
+  /* ─── RESPONSIVE ────────────────────────── */
+  @media (max-width: 1024px) {
+    .about-grid, .location-grid, .unit-grid, .projects-grid { grid-template-columns: 1fr; }
+    .amenities-grid { grid-template-columns: repeat(3, 1fr); }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 1.5rem; }
+    .hero-title { font-size: 2.5rem; }
+    .footer-top { flex-direction: column; align-items: flex-end; }
+    .about-badge { bottom: -1rem; right: -0.5rem; }
+    .about-gold-accent { display: none; }
+  }
+  @media (max-width: 640px) {
+    .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links, nav .desktop-only { display: none; }
+    .unit-specs { grid-template-columns: 1fr 1fr; }
+    .footer-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Navigation -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">مدينة مصر</div>
+    <ul class="nav-links desktop-only">
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#">المشاريع</a></li>
+      <li><a href="#">عن المطور</a></li>
+      <li><a href="#">تواصل معنا</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openModal()">احجز استشارة</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="material-symbols-outlined" style="font-size:0.9rem;color:var(--gold-light)">star</span>
+      New Cairo Gateway · القاهرة الجديدة
+    </div>
+    <h1 class="hero-title">
+      تاج سيتي
+      <em>الحياة في قلب القاهرة الجديدة</em>
+    </h1>
+    <p class="hero-sub">حيث يلتقي التاريخ بالحداثة في تجربة سكنية استثنائية صُممت لتعيد تعريف مفهوم الفخامة المعاصرة.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">احجز وحدتك الآن</button>
+      <button class="btn-ghost">تحميل البروشور</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>اكتشف</span>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-value">القاهرة الجديدة</span>
+      <span class="stat-label">الموقع الاستراتيجي</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <span class="stat-value">٢٠٢٧</span>
+      <span class="stat-label">موعد التسليم</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <span class="stat-value counter" data-target="3500000">٣,٥٠٠,٠٠٠ ج.م</span>
+      <span class="stat-label">أسعار تبدأ من</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <span class="stat-value">٩٠٠ فدان</span>
+      <span class="stat-label">مساحة المشروع</span>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section>
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="reveal-right" style="order:2">
+        <div class="about-image-wrap">
+          <div class="about-gold-accent"></div>
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6NtCLKsKATv6h7RoZSjWfAIi3cGHhCzbZ6UDLWoqbxoOyTgbRgaJDKIrdmZCQW3OMz5yt8YiDrOGNgXBV7SnPNYvDxhYwDjTXC_2nMeDR85yLuw3tPo3I5u08WC7f16-EpoWaeZHMIt6pgsRVMSutf_cEOwZ1NJzc2xc3_GUx9MLhRNST5WDWDBJ-PPdTuC8hCeoS8hXYEiyaXzRBS_bqYVG3h2GvBUi6vXWQCYMFyZSie4X76nculWpjGCKE_jnYxkntZHEslrM" alt="Taj City Interior"/>
+          <div class="about-badge">
+            <span class="about-badge-num">١٠٠٪</span>
+            <span class="about-badge-text">أمان وخصوصية</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-left" style="order:1">
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span class="section-tag-text">الرؤية والهدف</span>
+        </div>
+        <h2 class="section-title">حداثة فاخرة تلتقي بسحر تاريخي عريق</h2>
+        <p class="section-sub" style="margin-bottom:1rem">
+          يمتد مشروع تاج سيتي على مساحة شاسعة تربط بين القاهرة القديمة والجديدة، ليكون جسراً عمرانياً يجمع بين أصالة العمارة المصرية وأحدث معايير الرفاهية العالمية.
+        </p>
+        <p class="section-sub">
+          نؤمن بأن السكن ليس مجرد جدران، بل مجتمع متكامل ينبض بالحياة حيث توفر المساحات الخضراء والخدمات الذكية بيئة مثالية للنمو والراحة.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-chip">
+            <span class="material-symbols-outlined">verified</span>
+            <span>تصميمات عالمية</span>
+          </div>
+          <div class="feature-chip">
+            <span class="material-symbols-outlined">eco</span>
+            <span>بيئة مستدامة</span>
+          </div>
+          <div class="feature-chip">
+            <span class="material-symbols-outlined">smart_home</span>
+            <span>منازل ذكية</span>
+          </div>
+          <div class="feature-chip">
+            <span class="material-symbols-outlined">security</span>
+            <span>أمن متكامل</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Amenities -->
+<section class="amenities-section">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:0.5rem">
+      <div class="section-tag" style="justify-content:center">
+        <div class="section-tag-line" style="background:var(--gold)"></div>
+        <span class="section-tag-text" style="color:var(--gold-light)">الخدمات والمرافق</span>
+        <div class="section-tag-line" style="background:var(--gold)"></div>
+      </div>
+      <h2 class="section-title" style="color:#fff">خدمات استثنائية لحياة راقية</h2>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-card reveal" style="transition-delay:0.05s">
+        <div class="amenity-icon"><span class="material-symbols-outlined">pool</span></div>
+        <div class="amenity-title">حمامات سباحة</div>
+        <div class="amenity-sub">تصميمات أوليمبية وعائلية</div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.1s">
+        <div class="amenity-icon"><span class="material-symbols-outlined">house</span></div>
+        <div class="amenity-title">نادي اجتماعي</div>
+        <div class="amenity-sub">ملتقى ترفيهي متكامل</div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.15s">
+        <div class="amenity-icon"><span class="material-symbols-outlined">park</span></div>
+        <div class="amenity-title">مساحات خضراء</div>
+        <div class="amenity-sub">حدائق ومسارات للمشي</div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.2s">
+        <div class="amenity-icon"><span class="material-symbols-outlined">shopping_bag</span></div>
+        <div class="amenity-title">منطقة تجارية</div>
+        <div class="amenity-sub">أرقى العلامات التجارية</div>
+      </div>
+      <div class="amenity-card reveal" style="transition-delay:0.25s">
+        <div class="amenity-icon"><span class="material-symbols-outlined">shield</span></div>
+        <div class="amenity-title">أمن ٢٤/٧</div>
+        <div class="amenity-sub">نظام حماية وكاميرات</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Units -->
+<section>
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">
+        <div class="section-tag-line"></div>
+        <span class="section-tag-text">مخططات الوحدات</span>
+      </div>
+      <h2 class="section-title">اختر وحدة أحلامك</h2>
+    </div>
+    <div class="units-tabs reveal">
+      <button class="units-tab active">شقق سكنية</button>
+      <button class="units-tab">فيلات تاون هاوس</button>
+      <button class="units-tab">فيلات مستقلة</button>
+    </div>
+    <div class="unit-grid reveal">
+      <div class="unit-img">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGuSSUqhlDEOLZk3FD7_BEA2HPkERCUeYUp8R4xger-qexMWipZ4c_A1TuHMwUOsnLipcRmctIi1k4_4pD1ivm7P5twcjCCrD9blVWQypV38y9YVtkx1j97V2L8PKuDqAGlqQTPMAeIEtr9t9mlYPi1PlWCXAcGbOXhYbNvg40iy4xGJpQmGPyVCz9uA22319RYi_e-PFinRZNg4qbIXJ42fP3i27YjVAGcflUpX-bYM36zFc37Wt9YCy1Cc4B_yzRtSkAw2Z0zIQ" alt="Floor Plan"/>
+      </div>
+      <div>
+        <h3 style="font-family:'Noto Serif Display',serif;font-size:1.75rem;margin-bottom:0.5rem">شقة فاخرة · ٣ غرف</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem">مساحة واسعة وتصميم ذكي يستغل كل متر مربع بكفاءة عالية</p>
+        <div class="unit-specs">
+          <div class="unit-spec">
+            <div class="unit-spec-label">المساحة الكلية</div>
+            <div class="unit-spec-val">١٨٥ م²</div>
+          </div>
+          <div class="unit-spec">
+            <div class="unit-spec-label">عدد الغرف</div>
+            <div class="unit-spec-val">٣ غرف نوم</div>
+          </div>
+          <div class="unit-spec">
+            <div class="unit-spec-label">الحمامات</div>
+            <div class="unit-spec-val">٢ حمام</div>
+          </div>
+          <div class="unit-spec">
+            <div class="unit-spec-label">الإطلالة</div>
+            <div class="unit-spec-val">على الحديقة</div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;display:flex" onclick="openModal()">
+          تواصل لمعرفة السعر
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="location-section">
+  <div class="section-inner">
+    <div class="location-grid">
+      <div class="reveal-right">
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span class="section-tag-text">الموقع الاستراتيجي</span>
+        </div>
+        <h2 class="section-title">في قلب القاهرة الجديدة</h2>
+        <div class="location-points">
+          <div class="location-point">
+            <div class="location-icon"><span class="material-symbols-outlined">flight</span></div>
+            <div>
+              <div class="location-point-title">مطار القاهرة الدولي</div>
+              <div class="location-point-sub">على بعد ٥ دقائق فقط</div>
+            </div>
+          </div>
+          <div class="location-point">
+            <div class="location-icon"><span class="material-symbols-outlined">road</span></div>
+            <div>
+              <div class="location-point-title">الطريق الدائري</div>
+              <div class="location-point-sub">سهولة الوصول لكافة مناطق القاهرة</div>
+            </div>
+          </div>
+          <div class="location-point">
+            <div class="location-icon"><span class="material-symbols-outlined">apartment</span></div>
+            <div>
+              <div class="location-point-title">مدينة نصر ومصر الجديدة</div>
+              <div class="location-point-sub">قلب الخدمات الحيوية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-left">
+        <div class="map-wrap">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXh68Ac0btMgiBxMxdV-f5jphyo2T7lhe3CeK9d2NQknps8lfTXyS5GCNm2K2YuCvOaEV7zUszFLWaNk9Kr-L3Fxx_af8dK8XgFyZlaY_X5cepOAxwfUPbVf3kiZqCtTjwT4B4CWLsR7r5OKAxRtjFr1S6_ft6_4QVMLmlnhGBZgY44LPjeTUlF40UmuwqkxDCH8K7cbVTPiMHMKo4hyCWuF3sRlTf7b8UWrNhESouFrp5iWuShIFSmRNfQ070QCv1P7uIMJbXHJM" alt="Map"/>
+          <div class="map-pin">
+            <div class="map-pin-ring2"></div>
+            <div class="map-pin-ring"></div>
+            <div class="map-pin-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Similar Projects -->
+<section>
+  <div class="section-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0;flex-wrap:wrap;gap:1rem" class="reveal">
+      <div>
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span class="section-tag-text">مشاريع مميزة</span>
+        </div>
+        <h2 class="section-title" style="margin-bottom:0">مشاريع قد تهمك</h2>
+      </div>
+      <a href="#" style="color:var(--primary);font-size:0.875rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:0.4rem;border-bottom:1.5px solid transparent;padding-bottom:2px;transition:border-color 0.3s" class="project-link">
+        عرض كافة المشاريع
+        <span class="material-symbols-outlined" style="font-size:1rem">arrow_back</span>
+      </a>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-img">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBosCa9s-g4dpeIjXye8x30ztUANG1pq2hJWgMoWqLaka6BdhdbxF3CmAegTlNRRXrw5PAU-P-JQfE8y8-8WA7ikZUTE_-WEhJp7lgh0IQK3coYOZUMtJFcRAo3dfiUoIWq8znmg-W-7nnW0yVnsTF58wjB5DSo1Lsw7ap-cAmnPbrox5w4yQdXlV7gt1etfJs6CeFjV7pk5ATB238pKovdemY78eYY0mLyebvYfbiFVzJUnf6swnSB9iArApotytEDSjBpS4zNn0w" alt="Sarai"/>
+          <div class="project-tag">القاهرة الجديدة</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">كمبوند سراي (Sarai)</h3>
+          <p class="project-desc">عيش رفاهية البحيرات الكريستالية في قلب القاهرة الجديدة مع تصميمات فريدة.</p>
+          <a href="#" class="project-link">مشاهدة التفاصيل <span class="material-symbols-outlined" style="font-size:0.875rem">arrow_back</span></a>
+        </div>
+      </div>
+      <div class="project-card reveal" style="transition-delay:0.2s">
+        <div class="project-img">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQpJ8xCUN23DFPIwYgdXR5_k-rvDI2W2E1kpVVkMmFNnVYS7ZNizb1ArD-o2FoGeELS89okFM3jysTJUmJIQLPGZdzYRPfgkmtW1VnkgTbCyM65fmbxRjCy6CSfsPnD7ThCGptOmDCuteEnDRaGLD0r8Hfuq6q04cHzgmEx4eQ7dHpoQW1DwJgW8BBvHKr_fT4_x9_sJsdwJCkUh7oO9FvfMPnWg2_LwVlqJEb-i_wmoZQUVG56zU4NJ39ZtlWXavfFa0ucd8jo-w" alt="Telal"/>
+          <div class="project-tag">العين السخنة</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">تلال (Telal)</h3>
+          <p class="project-desc">استمتع بإطلالة مباشرة على البحر الأحمر في أرقى منتجعات العين السخنة.</p>
+          <a href="#" class="project-link">مشاهدة التفاصيل <span class="material-symbols-outlined" style="font-size:0.875rem">arrow_back</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">Taj City · تاج سيتي</span>
+        <span class="footer-tagline">الرفاهية في قلب القاهرة الجديدة</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">الشروط والأحكام</a>
+        <a href="#">خريطة الموقع</a>
+        <a href="#">الصحافة</a>
+        <a href="#">وظائف</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© ٢٠٢٤ مدينة تاج. جميع الحقوق محفوظة.</span>
+      <div class="footer-socials">
+        <div class="social-btn"><span class="material-symbols-outlined">phone</span></div>
+        <div class="social-btn"><span class="material-symbols-outlined">mail</span></div>
+        <div class="social-btn"><span class="material-symbols-outlined">language</span></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating CTA -->
+<button class="floating-cta" id="floatingCta" onclick="openModal()">
+  <div class="floating-dot"></div>
+  احجز استشارة مجانية
+</button>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">
+        <span class="material-symbols-outlined" style="font-size:1.1rem">close</span>
+      </button>
+      <h2 class="modal-title">احجز وحدتك الآن</h2>
+      <p class="modal-sub">سيتواصل معك مستشارنا خلال ٢٤ ساعة لتقديم أفضل العروض</p>
+    </div>
+    <div class="modal-body" id="modalForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم الأول</label>
+          <input type="text" placeholder="محمد"/>
+        </div>
+        <div class="form-group">
+          <label>الاسم الأخير</label>
+          <input type="text" placeholder="أحمد"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" placeholder="01xxxxxxxxx"/>
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="example@email.com"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>نوع الوحدة</label>
+          <select>
+            <option>شقق سكنية</option>
+            <option>فيلات تاون هاوس</option>
+            <option>فيلات مستقلة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الميزانية التقريبية</label>
+          <select>
+            <option>٣ - ٥ مليون ج.م</option>
+            <option>٥ - ١٠ مليون ج.م</option>
+            <option>أكثر من ١٠ مليون ج.م</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <textarea placeholder="أخبرنا عن متطلباتك الخاصة..."></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitForm()">
+        <span class="material-symbols-outlined">send</span>
+        إرسال طلب الحجز
+      </button>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-icon">
+        <span class="material-symbols-outlined">check_circle</span>
+      </div>
+      <h3 class="success-title">تم استلام طلبك بنجاح!</h3>
+      <p class="success-sub">شكراً لاهتمامك بتاج سيتي. سيتواصل معك أحد مستشارينا قريباً.</p>
+      <button class="btn-primary" style="margin-top:1rem" onclick="closeModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── CURSOR ─────────────────────────────────────
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a,button,[class*="card"],[class*="chip"],[class*="point"],select,input,textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+
+  // ─── NAV SCROLL ──────────────────────────────────
+  const nav = document.getElementById('main-nav');
+  const floatingCta = document.getElementById('floatingCta');
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const st = window.scrollY;
+    const dh = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (st / dh * 100) + '%';
+    nav.classList.toggle('scrolled', st > 60);
+    floatingCta.classList.toggle('visible', st > 400);
+  });
+
+  // ─── HERO PARTICLES ──────────────────────────────
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 24; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;bottom:${Math.random()*40}%;animation-delay:${Math.random()*6}s;animation-duration:${5+Math.random()*5}s;opacity:${0.3+Math.random()*0.7}`;
+    container.appendChild(p);
+  }
+
+  // ─── HERO BG PARALLAX ────────────────────────────
+  const heroBg = document.getElementById('heroBg');
+  heroBg.classList.add('loaded');
+  window.addEventListener('scroll', () => {
+    heroBg.style.transform = `scale(1) translateY(${window.scrollY * 0.3}px)`;
+  });
+
+  // ─── REVEAL ON SCROLL ────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ─── UNIT TABS ───────────────────────────────────
+  document.querySelectorAll('.units-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.units-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ─── MODAL ───────────────────────────────────────
+  const overlay = document.getElementById('modalOverlay');
+  function openModal() {
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalForm').style.display = '';
+    document.getElementById('modalSuccess').style.display = 'none';
+  }
+  function closeModal() {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) { if (e.target === overlay) closeModal(); }
+  function submitForm() {
+    document.getElementById('modalForm').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = 'flex';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ─── AUTO POPUP ──────────────────────────────────
+  setTimeout(() => {
+    if (!sessionStorage.getItem('popupShown')) {
+      openModal();
+      sessionStorage.setItem('popupShown', '1');
+    }
+  }, 7000);
+</script>
+</body>
+</html>
